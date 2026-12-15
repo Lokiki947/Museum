@@ -1,0 +1,6 @@
+{
+  "name": "Alder Museum of Contemporary Art",
+  "description": "A scroll-driven 3D virtual museum through a dusk brutalist concrete architecture and three curated contemporary paintings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
