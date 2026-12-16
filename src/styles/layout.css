@@ -67,18 +67,35 @@
   font-weight: var(--weight-semibold);
 }
 
-.loading-curtain__bar {
-  width: min(320px, 78vw);
-  height: 2px;
-  background-color: var(--border-subtle);
-  overflow: hidden;
+/*
+ * From Uiverse.io by bernethe - https://uiverse.io/bernethe/fat-impala-67
+ * MIT License, Copyright (c) bernethe (Harold Bernethe Soto González)
+ */
+.loading-curtain__loader {
+  clear: both;
+  width: 2rem;
+  height: 2rem;
+  margin: 1rem auto;
+  border: 0.0625rem var(--loader-ink) solid;
+  border-radius: 0.25rem;
+  position: relative;
+  background:
+    linear-gradient(45deg, transparent 49%, var(--loader-ink) 50%, var(--loader-ink) 50%, transparent 51%, transparent),
+    linear-gradient(-45deg, transparent 49%, var(--loader-ink) 50%, var(--loader-ink) 50%, transparent 51%, transparent);
+  background-size: 1rem 1rem;
+  background-position: 0% 0%;
+  -webkit-animation: loadingCurtainSpTexture 1s infinite linear;
+  animation: loadingCurtainSpTexture 1s infinite linear;
 }
 
-.loading-curtain__fill {
-  height: 100%;
-  background-color: var(--color-primary);
-  transform-origin: left center;
-  transition: transform var(--duration-base) var(--ease-standard);
+@keyframes loadingCurtainSpTexture {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: -1rem 0;
+  }
 }
 
 .loading-curtain__meta {
@@ -446,8 +463,6 @@
   border-radius: var(--radius-pill);
   border: var(--border-width) solid var(--border-subtle);
   background-color: var(--surface-overlay-strong);
-  backdrop-filter: blur(var(--blur-md)) saturate(180%);
-  -webkit-backdrop-filter: blur(var(--blur-md)) saturate(180%);
   color: var(--text-primary);
   box-shadow: var(--shadow-md);
   display: inline-flex;
@@ -513,9 +528,7 @@
   padding: var(--space-300) var(--space-500);
   border-radius: var(--radius-md);
   background-color: var(--surface-overlay-strong);
-  backdrop-filter: blur(var(--blur-md)) saturate(180%);
-  -webkit-backdrop-filter: blur(var(--blur-md)) saturate(180%);
-  border: var(--border-width) solid var(--surface-glass-edge);
+  border: var(--border-width) solid var(--border-subtle);
   box-shadow: var(--shadow-lg);
   color: var(--text-primary);
 }
@@ -2105,3 +2118,914 @@
     padding: var(--space-600) var(--grid-margin-mobile);
   }
 }
+
+/* ==========================================================================
+   1. PRE-EXPAND VIEW: Unobstructed Floating Museum Placard (Image 1)
+   ========================================================================== */
+.museum-placard-layer {
+  position: fixed;
+  left: max(var(--grid-margin-desktop), calc(50% - 460px));
+  bottom: 108px;
+  z-index: 34;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
+}
+
+.museum-placard-layer--visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.museum-placard {
+  width: min(500px, calc(100vw - var(--space-800)));
+  background-color: var(--placard-bg);
+  border: var(--border-width) solid var(--placard-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  color: var(--text-primary);
+}
+
+.museum-placard__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-400);
+  padding: var(--space-500) var(--space-600) var(--space-400);
+}
+
+.museum-placard__copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.museum-placard__title {
+  font-size: 19px;
+  line-height: 25px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.museum-placard__artist {
+  font-size: var(--text-body-sm-size);
+  line-height: 20px;
+  color: var(--text-secondary);
+}
+
+.museum-placard__medium {
+  font-size: var(--text-caption-size);
+  line-height: 18px;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.museum-placard__close {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.museum-placard__close:hover {
+  background-color: var(--placard-footer-bg);
+  color: var(--text-primary);
+}
+
+.museum-placard__close:active {
+  transform: scale(0.92);
+}
+
+.museum-placard__sculptures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 var(--space-600) var(--space-300);
+}
+
+.museum-placard__sc-chip {
+  min-width: 34px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--placard-border);
+  background-color: var(--neutral-1000);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.museum-placard__sc-chip:hover {
+  border-color: var(--museum-emerald);
+  color: var(--museum-emerald);
+}
+
+.museum-placard__sc-chip--active {
+  background-color: var(--museum-emerald);
+  border-color: var(--museum-emerald);
+  color: var(--text-on-accent);
+}
+
+.museum-placard__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-400);
+  padding: var(--space-300) var(--space-600);
+  background-color: var(--placard-footer-bg);
+  border-top: var(--border-width) solid var(--placard-border);
+}
+
+.museum-placard__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-300);
+}
+
+.museum-placard__arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.museum-placard__arrow:hover:not(:disabled) {
+  background-color: var(--neutral-1000);
+}
+
+.museum-placard__arrow:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.museum-placard__arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.museum-placard__count {
+  font-size: var(--text-caption-size);
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+  min-width: 44px;
+  text-align: center;
+}
+
+.museum-placard__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-200);
+}
+
+.museum-placard__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 var(--space-400);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-caption-size);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.museum-placard__btn:active {
+  transform: scale(0.96);
+}
+
+.museum-placard__btn--listen {
+  background-color: var(--placard-bg);
+  border: var(--border-width) solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.museum-placard__btn--listen:hover {
+  background-color: var(--neutral-1000);
+  border-color: var(--border-strong);
+}
+
+.museum-placard__btn--speaking {
+  border-color: var(--museum-emerald);
+  color: var(--museum-emerald);
+  background-color: var(--neutral-1000);
+}
+
+.museum-placard__btn--details {
+  background-color: var(--museum-emerald);
+  border: var(--border-width) solid var(--museum-emerald);
+  color: var(--text-on-accent);
+  padding: 0 var(--space-500);
+}
+
+.museum-placard__btn--details:hover {
+  background-color: var(--museum-emerald-hover);
+  border-color: var(--museum-emerald-hover);
+}
+
+.museum-placard__reopen {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-200);
+  height: 40px;
+  padding: 0 var(--space-400);
+  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--placard-border);
+  background-color: var(--placard-bg);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.museum-placard__reopen:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   2. EXPANDED DETAILS VIEW: Full-Screen Split Museum Lightbox (Image 2)
+   ========================================================================== */
+.details-lightbox {
+  position: fixed;
+  inset: var(--space-0);
+  z-index: 60;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(350px, 31vw, 450px);
+  background-color: var(--details-stage-bg);
+  color: var(--text-primary);
+  animation: detailsFadeIn var(--duration-base) var(--ease-standard);
+}
+
+@keyframes detailsFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.details-lightbox__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-900) var(--space-1100);
+  background-color: var(--details-stage-bg);
+  overflow: hidden;
+}
+
+.details-lightbox__figure {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.details-lightbox__img {
+  max-width: 100%;
+  max-height: calc(100vh - var(--space-1200));
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: var(--details-shadow-plate);
+  background-color: var(--neutral-1000);
+}
+
+.details-lightbox__stage-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--details-divider);
+  background-color: var(--neutral-1000);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.details-lightbox__stage-arrow--prev {
+  left: var(--space-600);
+}
+
+.details-lightbox__stage-arrow--next {
+  right: var(--space-600);
+}
+
+.details-lightbox__stage-arrow:hover:not(:disabled) {
+  box-shadow: var(--shadow-md);
+}
+
+.details-lightbox__stage-arrow:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.details-lightbox__stage-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.details-lightbox__panel {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--details-panel-bg);
+  border-left: var(--border-width) solid var(--details-divider);
+}
+
+.details-lightbox__panel-head {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-500) var(--space-600) var(--space-200);
+}
+
+.details-lightbox__close {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--details-divider);
+  background-color: var(--neutral-1000);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.details-lightbox__close:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.details-lightbox__close:active {
+  transform: scale(0.92);
+}
+
+.details-lightbox__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-200) var(--space-800) var(--space-800);
+  display: flex;
+  flex-direction: column;
+}
+
+.details-lightbox__eyebrow {
+  color: var(--museum-emerald-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-200);
+}
+
+.details-lightbox__title {
+  font-size: 26px;
+  line-height: 33px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: var(--space-100);
+}
+
+.details-lightbox__artist {
+  font-size: var(--text-body-size);
+  line-height: 24px;
+  color: var(--text-muted);
+  padding-bottom: var(--space-600);
+  border-bottom: var(--border-width) solid var(--details-divider);
+}
+
+.details-lightbox__specs {
+  margin: 0;
+  padding: var(--space-500) 0;
+  border-bottom: var(--border-width) solid var(--details-divider);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+}
+
+.details-lightbox__spec-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--space-300);
+  font-size: var(--text-body-sm-size);
+  line-height: 20px;
+}
+
+.details-lightbox__spec-row dt {
+  color: var(--text-muted);
+  font-weight: var(--weight-regular);
+}
+
+.details-lightbox__spec-row dd {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.details-lightbox__essay {
+  padding-top: var(--space-600);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-400);
+  font-size: var(--text-body-sm-size);
+  line-height: 23px;
+  color: var(--text-secondary);
+}
+
+.details-lightbox__provenance {
+  font-size: var(--text-caption-size);
+  color: var(--text-muted);
+}
+
+.details-lightbox__listen {
+  align-self: flex-start;
+  margin-top: var(--space-100);
+}
+
+.details-lightbox__sculptures {
+  margin-top: var(--space-600);
+  padding-top: var(--space-500);
+  border-top: var(--border-width) solid var(--details-divider);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+}
+
+.details-lightbox__sculptures-label {
+  color: var(--museum-emerald-label);
+}
+
+.details-lightbox__sculpture-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+}
+
+.details-lightbox__sc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--details-divider);
+  background-color: var(--details-stage-bg);
+  color: var(--text-secondary);
+  font-size: var(--text-caption-size);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.details-lightbox__sc-pill:hover {
+  border-color: var(--museum-emerald);
+  color: var(--museum-emerald);
+}
+
+.details-lightbox__sc-pill--active {
+  background-color: var(--museum-emerald);
+  border-color: var(--museum-emerald);
+  color: var(--text-on-accent);
+}
+
+.details-lightbox__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-300);
+  padding: var(--space-400) var(--space-600);
+  border-top: var(--border-width) solid var(--details-divider);
+  background-color: var(--details-panel-bg);
+}
+
+.details-lightbox__foot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 var(--space-400);
+  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--details-divider);
+  background-color: var(--neutral-1000);
+  color: var(--text-primary);
+  font-size: var(--text-caption-size);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.details-lightbox__foot-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background-color: var(--details-stage-bg);
+}
+
+.details-lightbox__foot-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.details-lightbox__foot-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.details-lightbox__foot-count {
+  font-size: var(--text-caption-size);
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   3. PRECISION RULER & MAGNIFYING-TICK PLAYHEAD TIMELINE (Images 3 & 4)
+   ========================================================================== */
+.ruler-timeline {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 36;
+  width: min(920px, calc(100vw - var(--space-600)));
+  pointer-events: none;
+}
+
+.ruler-timeline__pill {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-500);
+  height: 76px;
+  padding: 0 var(--space-400) 0 var(--space-500);
+  border-radius: var(--radius-pill);
+  background-color: var(--ruler-bg);
+  border: var(--border-width) solid var(--ruler-border);
+  box-shadow: var(--ruler-shadow);
+  color: var(--text-primary);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ruler-timeline__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-200);
+  flex-shrink: 0;
+}
+
+.ruler-timeline__code {
+  font-size: 13px;
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+  min-width: 52px;
+}
+
+.ruler-timeline__room-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  max-width: 136px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  background-color: var(--ruler-surface-chip);
+  border: var(--border-width) solid var(--ruler-border);
+  font-size: 12px;
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ruler-timeline__track-wrap {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+}
+
+.ruler-timeline__labels {
+  position: relative;
+  height: 18px;
+  width: 100%;
+  margin-bottom: 2px;
+}
+
+.ruler-timeline__wp-btn {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  border: none;
+  background: transparent;
+  padding: 0 3px;
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: var(--weight-medium);
+  color: var(--ruler-tick-major);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.ruler-timeline__wp-btn:hover,
+.ruler-timeline__wp-btn--active {
+  color: var(--ruler-tick-active);
+  font-weight: var(--weight-semibold);
+}
+
+.ruler-timeline__scrubber {
+  position: relative;
+  height: 36px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ruler-timeline--dragging .ruler-timeline__scrubber {
+  cursor: grabbing;
+}
+
+.ruler-timeline__range {
+  position: absolute;
+  bottom: 0;
+  height: 14px;
+  background-color: var(--ruler-range-bg);
+  border-radius: 2px;
+  pointer-events: none;
+  transition:
+    left var(--duration-base) var(--ease-standard),
+    width var(--duration-base) var(--ease-standard);
+}
+
+.ruler-timeline__range-cap {
+  position: absolute;
+  top: -4px;
+  width: 6px;
+  height: 6px;
+  background-color: var(--ruler-range-cap);
+  transform: rotate(45deg);
+}
+
+.ruler-timeline__range-cap--start {
+  left: -3px;
+}
+
+.ruler-timeline__range-cap--end {
+  right: -3px;
+}
+
+.ruler-timeline__ticks {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 26px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.ruler-timeline__tick {
+  width: 1.5px;
+  height: 8px;
+  border-radius: 99px;
+  background-color: var(--ruler-tick-major);
+  will-change: height, opacity;
+}
+
+.ruler-timeline__tick--major {
+  width: 2px;
+  background-color: var(--ruler-tick-active);
+}
+
+/* Signature Obsidian Playhead Capsule + Vertical Needle (Image 4) */
+.ruler-timeline__needle {
+  position: absolute;
+  left: 0%;
+  bottom: -2px;
+  z-index: 4;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  will-change: left;
+}
+
+.ruler-timeline__needle-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--ruler-needle);
+  color: var(--text-on-dark);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.03em;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.ruler-timeline__needle-stem {
+  width: 2.5px;
+  height: 30px;
+  border-radius: 99px;
+  background-color: var(--ruler-needle);
+  margin-top: -3px;
+}
+
+.ruler-timeline__circle-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--ruler-border);
+  background-color: var(--ruler-surface-chip);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.ruler-timeline__circle-btn:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.ruler-timeline__circle-btn:active {
+  transform: scale(0.93);
+}
+
+/* --- Heritage Sculptures Archive Sections (2D & Gallery Modal) --- */
+.ed-sculptures-section {
+  padding-block: var(--space-1200);
+  background-color: var(--bg-surface-warm);
+  border-top: var(--border-width) solid var(--border-subtle);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+}
+
+.sculpture-modal-section {
+  margin-top: var(--space-800);
+  padding-top: var(--space-600);
+  border-top: var(--border-width) solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-500);
+}
+
+.sculpture-modal-section__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+}
+
+.ed-art-card__media--contain,
+.gallery-card__media--contain {
+  background-color: var(--neutral-050);
+  padding: var(--space-300);
+}
+
+.ed-art-card__media--contain img,
+.gallery-card__img--contain {
+  object-fit: contain;
+}
+
+/* --- Responsive Adjustments for Placard, Details Lightbox & Precision Ruler --- */
+@media (max-width: 960px) {
+  .details-lightbox {
+    grid-template-columns: 1fr;
+    grid-template-rows: 46vh 1fr;
+  }
+
+  .details-lightbox__stage {
+    padding: var(--space-500) var(--space-800);
+  }
+
+  .details-lightbox__img {
+    max-height: calc(46vh - var(--space-800));
+  }
+
+  .details-lightbox__panel {
+    height: 54vh;
+    border-left: none;
+    border-top: var(--border-width) solid var(--details-divider);
+  }
+
+  .details-lightbox__panel-head {
+    position: fixed;
+    top: var(--space-300);
+    right: var(--space-300);
+    padding: 0;
+    z-index: 5;
+  }
+
+  .details-lightbox__scroll {
+    padding: var(--space-500) var(--space-500) var(--space-600);
+  }
+
+  .ruler-timeline__room-chip {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .museum-placard-layer {
+    left: var(--grid-margin-mobile);
+    right: var(--grid-margin-mobile);
+    bottom: 96px;
+  }
+
+  .museum-placard {
+    width: 100%;
+  }
+
+  .museum-placard__top {
+    padding: var(--space-400) var(--space-400) var(--space-300);
+  }
+
+  .museum-placard__footer {
+    padding: var(--space-200) var(--space-400);
+    gap: var(--space-200);
+  }
+
+  .museum-placard__btn {
+    height: 34px;
+    padding: 0 var(--space-300);
+  }
+
+  .ruler-timeline {
+    bottom: 12px;
+    width: calc(100vw - var(--space-400));
+  }
+
+  .ruler-timeline__pill {
+    height: 68px;
+    gap: var(--space-300);
+    padding: 0 var(--space-300) 0 var(--space-400);
+  }
+
+  .ruler-timeline__labels {
+    display: none;
+  }
+}
+
+

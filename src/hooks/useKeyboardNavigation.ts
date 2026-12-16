@@ -44,7 +44,12 @@ export function useKeyboardNavigation() {
         }
       }
 
-      if (isFormInput || store.activeModal !== null || store.mobileMenuOpen) {
+      if (
+        isFormInput ||
+        store.activeModal !== null ||
+        store.mobileMenuOpen ||
+        store.detailsOpen
+      ) {
         return;
       }
 

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   ARTWORKS,
   ARTWORK_CATEGORIES,
+  HERITAGE_SCULPTURES,
   type Artwork,
   type ArtworkCategory,
 } from '../../data/artworks';
@@ -23,6 +24,7 @@ export function Accessible2DView() {
   const webglSupported = useMuseumStore((s) => s.webglSupported);
   const setViewMode = useMuseumStore((s) => s.setViewMode);
   const setActiveModal = useMuseumStore((s) => s.setActiveModal);
+  const setActiveSculptureId = useMuseumStore((s) => s.setActiveSculptureId);
   const jumpToScroll = useMuseumStore((s) => s.jumpToScroll);
 
   const [stageIndex, setStageIndex] = useState(0);
@@ -374,6 +376,66 @@ export function Accessible2DView() {
             <Icon name="info" size={16} />
             <p className="type-caption">{MUSEUM_INFO.verificationNote}</p>
           </aside>
+        </div>
+      </section>
+
+      {/* 3B. NIGERIAN TRADITIONAL SCULPTURES SANCTUARY ARCHIVE (All 9 Heritage Works) */}
+      <section
+        id="heritage-sculptures-archive"
+        className="ed-sculptures-section"
+        aria-labelledby="sculptures-archive-heading"
+      >
+        <div className="ed-container">
+          <div className="ed-section-head">
+            <div>
+              <p className="ed-eyebrow type-label">
+                ROOM 10 · NIGERIAN TRADITIONAL ARTS SANCTUARY
+              </p>
+              <h2 id="sculptures-archive-heading" className="type-h1">
+                Nok, Ife, Benin, Igbo-Ukwu, Ijo &amp; Yoruba Sculptures
+              </h2>
+            </div>
+            <p className="type-body-sm ed-muted ed-section-head__note">
+              Africa’s oldest figurative sculpture traditions outside Egypt—spanning Northern Nok
+              terracotta, Western Ife bronzes and Benin royal brass &amp; ivory, Eastern Igbo-Ukwu
+              roped bronze vessels, Niger Delta Ijo spirit carvings, and Yoruba Agere Ifa.
+            </p>
+          </div>
+
+          <div className="ed-artwork-grid">
+            {HERITAGE_SCULPTURES.map((sc) => (
+              <article key={sc.id} className="ed-art-card">
+                <div className="ed-art-card__media ed-art-card__media--contain">
+                  <img src={sc.imageSrc} alt={`${sc.title} — ${sc.culture}`} />
+                  <span className="ed-art-card__badge type-label">{sc.culture}</span>
+                  <span className="ed-art-card__num type-label tabular-nums">{sc.code}</span>
+                </div>
+                <div className="ed-art-card__body">
+                  <h3 className="type-h4 ed-art-card__title">{sc.title}</h3>
+                  <p className="type-caption ed-muted tabular-nums">
+                    {sc.region} · {sc.era}
+                  </p>
+                  <p className="type-body-sm ed-muted">{sc.summary}</p>
+                  <p className="type-caption ed-muted ed-art-card__medium">{sc.history}</p>
+                  {webglSupported && (
+                    <div className="ed-art-card__actions">
+                      <button
+                        type="button"
+                        className="ed-text-link ed-text-link--accent type-ui"
+                        onClick={() => {
+                          setActiveSculptureId(sc.id);
+                          flyTo3DArtwork(ARTWORKS[9]);
+                        }}
+                      >
+                        <span>Inspect vitrine in 3D Sanctuary</span>
+                        <Icon name="arrowRight" size={16} />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

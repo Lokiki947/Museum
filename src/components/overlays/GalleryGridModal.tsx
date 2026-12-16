@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   ARTWORKS,
   ARTWORK_CATEGORIES,
+  HERITAGE_SCULPTURES,
   type Artwork,
   type ArtworkCategory,
 } from '../../data/artworks';
@@ -20,6 +21,7 @@ interface GalleryGridModalProps {
 
 export function GalleryGridModal({ onClose }: GalleryGridModalProps) {
   const activePainting = useMuseumStore((s) => s.activePainting);
+  const setActiveSculptureId = useMuseumStore((s) => s.setActiveSculptureId);
   const viewMode = useMuseumStore((s) => s.viewMode);
   const jumpToScroll = useMuseumStore((s) => s.jumpToScroll);
 
@@ -55,10 +57,25 @@ export function GalleryGridModal({ onClose }: GalleryGridModalProps) {
     }
   };
 
+  const handleSelectSculpture = (sculptureId: string) => {
+    setActiveSculptureId(sculptureId);
+    onClose();
+    if (viewMode === '2d') {
+      document.getElementById('heritage-sculptures-archive')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    const wp = WAYPOINTS.find((w) => w.id === 'painting-10');
+    if (wp) {
+      window.requestAnimationFrame(() => {
+        jumpToScroll(wp.targetScroll, wp.hash);
+      });
+    }
+  };
+
   return (
     <ModalShell
       title="Gallery Collection"
-      subtitle="Nine landmark Nigerian works across West, North, and East walls, plus the separate Nok Culture Terracotta Sculpture Room. Select any piece to fly directly to it."
+      subtitle="Nine landmark Nigerian paintings & reliefs across West, North, and East walls, plus the dedicated Heritage Sculpture Sanctuary with nine traditional sculptures."
       theme="light"
       onClose={onClose}
     >
@@ -125,6 +142,47 @@ export function GalleryGridModal({ onClose }: GalleryGridModalProps) {
             </article>
           );
         })}
+      </div>
+
+      {/* Dedicated 9-Sculpture Traditional Nigerian Heritage Grid */}
+      <div className="sculpture-modal-section">
+        <div className="sculpture-modal-section__head">
+          <p className="ed-eyebrow type-label">ROOM 10 · NIGERIAN TRADITIONAL SCULPTURES SANCTUARY</p>
+          <h3 className="type-h3">Nine Heritage Sculptures (Nok, Ife, Benin, Igbo-Ukwu, Ijo &amp; Yoruba)</h3>
+        </div>
+        <div className="gallery-modal-grid">
+          {HERITAGE_SCULPTURES.map((sc) => (
+            <article key={sc.id} className="gallery-card">
+              <div className="gallery-card__media gallery-card__media--contain">
+                <img
+                  src={sc.imageSrc}
+                  alt={`${sc.title} — ${sc.culture}`}
+                  className="gallery-card__img gallery-card__img--contain"
+                />
+                <span className="ed-art-card__badge type-label">{sc.culture}</span>
+                <span className="ed-art-card__num type-label tabular-nums">{sc.code}</span>
+              </div>
+              <div className="gallery-card__body">
+                <p className="gallery-card__meta type-label">{sc.region}</p>
+                <h4 className="type-h4">{sc.title}</h4>
+                <p className="gallery-card__meta type-caption tabular-nums">
+                  {sc.era} · {sc.material}
+                </p>
+                <div className="gallery-card__actions">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    fullWidth
+                    onClick={() => handleSelectSculpture(sc.id)}
+                  >
+                    <span>{viewMode === '3d' ? 'Inspect vitrine in 3D' : 'Read sculpture history'}</span>
+                    <Icon name="arrowRight" size={16} />
+                  </Button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
 
       <aside className="ed-verification-note" aria-label="Curatorial archive verification notice">

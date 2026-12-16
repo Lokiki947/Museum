@@ -46,8 +46,8 @@ export interface TicketTier {
 export const MUSEUM_INFO = {
   name: 'Alder Lagos',
   fullName: 'Alder Lagos — Museum of Nigerian Art',
-  heroTitle: 'A Century & Two Millennia of Nigerian Art',
-  heroSubtitle: 'From ancient Nok terracotta and Aina Onabolu to Ben Enwonwu, Nike Davies-Okundaye, and Njideka Akunyili Crosby',
+  heroTitle: 'Two Millennia of Nigerian Art & Street Culture',
+  heroSubtitle: 'From Nok, Ife, Benin & Igbo-Ukwu heritage to Ben Enwonwu, Bruce Onobrakpeya, Toyin Ojih Odutola, Njideka Akunyili Crosby & Lagos street murals',
   heroDates: '14 October 2026 – 28 March 2027',
   addressLine1: '18 Ahmadu Bello Quayside, Victoria Island',
   addressLine2: 'Lagos, Nigeria',
@@ -55,7 +55,7 @@ export const MUSEUM_INFO = {
   email: 'visitor@alderlagos.org',
   todayHours: 'Open today: 10:00 – 18:00 · Free Dusk Hours Thursdays',
   verificationNote:
-    'Curatorial Archive Notice: Works and series listed represent landmark Nigerian artistic traditions and verified oeuvres. Specific painting titles, dates, and high-resolution estate plates should be confirmed with the respective artists’ estates, foundations, or galleries before public archival release.',
+    'Curatorial Archive Notice: Paintings hang in the Main Gallery Hall alongside authentic Lagos street-art murals at the entrance. Traditional Nigerian sculptures are exhibited as archival museum plates inside illuminated vitrines to preserve fidelity without crude synthetic 3D approximations.',
   hours: [
     { days: 'Tuesday – Wednesday', time: '10:00 – 18:00' },
     { days: 'Thursday (Dusk Hours)', time: '10:00 – 21:00' },
@@ -69,11 +69,11 @@ export const MUSEUM_INFO = {
   ],
   accessibility: [
     'Step-free concrete ramp access from Ahmadu Bello Quayside through the main glass vestibule.',
-    'Main Gallery Hall and the adjacent Nok Terracotta Sculpture Room sit on one continuous level floor.',
+    'Main Gallery Hall and the adjacent Nigerian Heritage Sculpture Sanctuary sit on one continuous level floor.',
     'Large-print Yoruba, Igbo, Hausa & English gallery guides, audio-description loops, and quiet Thursday dusk viewing.',
   ],
   credits:
-    'Alder Lagos — Museum of Nigerian Art. Procedural 3D architecture, dedicated Nok Terracotta Sculpture Room, and interpretive Nigerian art studies built in code with React Three Fiber, GSAP ScrollTrigger, and Lenis.',
+    'Alder Lagos — Museum of Nigerian Art. Architectural 3D gallery hall, Lagos exterior & minimal lobby street murals, reflecting pools, and Nigerian Heritage Sculpture Sanctuary built with React Three Fiber, GSAP ScrollTrigger, and Lenis.',
 };
 
 export const EXHIBITIONS: ExhibitionItem[] = [
@@ -81,33 +81,33 @@ export const EXHIBITIONS: ExhibitionItem[] = [
     id: 'natural-synthesis-to-now',
     status: 'Current exhibition',
     tag: 'Flagship Survey',
-    title: 'Lineage of Light: From Onabolu & Tutu to Contemporary Lagos',
+    title: 'Lineage of Light: From Tutu & The Last Supper to Contemporary Lagos',
     dates: '14 October 2026 – 28 March 2027',
     gallery: 'Main Gallery Hall · Works 01–09',
     curator: 'Curated by Dr. Sade Adeyemi',
     featuredArtworkId: 'painting-5',
     summary:
-      'Tracing modern and contemporary Nigerian visual culture from Aina Onabolu’s early 20th-century naturalism and the Zaria Art Society’s Uli synthesis (Uche Okeke, Yusuf Grillo, Bruce Onobrakpeya) through Ben Enwonwu’s iconic Tutu, Obiora Udechukwu, Twins Seven-Seven, Nike Davies-Okundaye, and Njideka Akunyili Crosby.',
+      'Tracing Nigerian visual genius from Aina Onabolu, Clement Mmaduako Nwafor (Ankara Na-Nma), Sam Ebohon (Polo Players), and Toyin Ojih Odutola (Compound Leaf) to Ben Enwonwu’s iconic 1974 Tutu centerpiece, Bruce Onobrakpeya’s engraved Last Supper triptychs, and Njideka Akunyili Crosby’s Bush Babes and Something Split and New.',
     highlights: [
-      'Ben Enwonwu’s Tutu anchored on the North Sanctuary Wall',
-      'Zaria, Nsukka Uli, and Osogbo workshops in lively curatorial dialogue',
-      'Direct transition into the separate 2,000-year-old Nok Terracotta Sculpture Room',
+      'Ben Enwonwu’s 1974 Tutu anchored on the North Sanctuary Wall',
+      'Lagos street graffiti murals framing the brutalist concrete arrival plaza',
+      'Direct bronze portal into the Nigerian Traditional Sculptures Sanctuary',
     ],
   },
   {
     id: 'nok-terracotta-sanctuary',
     status: 'Current exhibition',
-    tag: 'Dedicated Sculpture Room',
-    title: 'Nok Culture: Terracotta Heads & Figures (2,000+ Years)',
+    tag: 'Heritage Sanctuary',
+    title: 'Nigerian Traditional Sculptures: Nok, Ife, Benin, Igbo-Ukwu, Ijo & Yoruba',
     dates: 'Permanent Collection Sanctuary',
     gallery: 'East Sculpture Chamber · Room 10',
     curator: 'Curated by Prof. Chidi Ezenwa',
     featuredArtworkId: 'painting-10',
     summary:
-      'Step through the East Gallery threshold into a quiet terracotta-toned sculpture sanctuary dedicated to Nok civilisation—featuring elongated terracotta heads with signature triangular pierced eyes, elaborate coiffures, and ancient sculptural poise.',
+      'Step through the carved bronze portal into a serene illuminated sanctuary showcasing archival plates of nine landmark sculptures—from 2,500-year-old Nok terracotta and naturalistically cast Ife bronzes to Benin Oba heads, Queen Idia’s Festac ivory mask, Igbo-Ukwu’s roped vessel, Ijo seven-headed spirit carvings, and Yoruba Agere Ifa.',
     highlights: [
       'Separate architectural chamber lit by a warm recessed skylight oculus',
-      'Elongated Nok terracotta head and companion figurative pedestals in 3D',
+      'Nine illuminated museum vitrines presenting real heritage photography clearly',
     ],
   },
   {

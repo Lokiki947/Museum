@@ -46,29 +46,29 @@ export const WAYPOINTS: WaypointDef[] = [
   {
     id: 'painting-2',
     shortLabel: '02',
-    label: 'Uche Okeke',
+    label: 'Ankara Na-Nma',
     hash: '#painting-2',
     targetScroll: 0.295,
     range: [0.25, 0.335],
-    announcement: 'West Gallery. Work 2 of 10: Ana Mmuo (Land of the Dead) Series by Uche Okeke.',
+    announcement: 'West Gallery. Work 2 of 10: Ankara Na-Nma by Clement Mmaduako Nwafor.',
   },
   {
     id: 'painting-3',
     shortLabel: '03',
-    label: 'Yusuf Grillo',
+    label: 'Polo Players',
     hash: '#painting-3',
     targetScroll: 0.38,
     range: [0.335, 0.42],
-    announcement: 'West Gallery. Work 3 of 10: Musicians & Mother-and-Child by Yusuf Grillo.',
+    announcement: 'West Gallery. Work 3 of 10: Polo Players by Sam Ebohon.',
   },
   {
     id: 'painting-4',
     shortLabel: '04',
-    label: 'Bruce Onobrakpeya',
+    label: 'Compound Leaf',
     hash: '#painting-4',
     targetScroll: 0.465,
     range: [0.42, 0.505],
-    announcement: 'West Gallery. Work 4 of 10: Sahelian Masquerades Plastograph by Bruce Onobrakpeya.',
+    announcement: 'West Gallery. Work 4 of 10: Compound Leaf by Toyin Ojih Odutola.',
   },
   {
     id: 'painting-5',
@@ -82,47 +82,47 @@ export const WAYPOINTS: WaypointDef[] = [
   {
     id: 'painting-6',
     shortLabel: '06',
-    label: 'Obiora Udechukwu',
+    label: 'Bush Babes',
     hash: '#painting-6',
     targetScroll: 0.64,
     range: [0.595, 0.68],
-    announcement: 'East Gallery. Work 6 of 10: Our Earth Wails by Obiora Udechukwu.',
+    announcement: 'East Gallery. Work 6 of 10: Bush Babes by Njideka Akunyili Crosby.',
   },
   {
     id: 'painting-7',
     shortLabel: '07',
-    label: 'Twins Seven-Seven',
+    label: 'The Last Supper',
     hash: '#painting-7',
     targetScroll: 0.725,
     range: [0.68, 0.765],
-    announcement: 'East Gallery. Work 7 of 10: Yoruba Mythology by Twins Seven-Seven.',
+    announcement: 'East Gallery. Work 7 of 10: The Last Supper engraved wood relief triptych by Bruce Onobrakpeya.',
   },
   {
     id: 'painting-8',
     shortLabel: '08',
-    label: 'Nike Davies-Okundaye',
+    label: 'Something Split & New',
     hash: '#painting-8',
     targetScroll: 0.81,
     range: [0.765, 0.85],
-    announcement: 'East Gallery. Work 8 of 10: Adire & Batik Textile Composition by Nike Davies-Okundaye.',
+    announcement: 'East Gallery. Work 8 of 10: Something Split and New by Njideka Akunyili Crosby.',
   },
   {
     id: 'painting-9',
     shortLabel: '09',
-    label: 'Njideka Akunyili Crosby',
+    label: 'Last Supper Print',
     hash: '#painting-9',
     targetScroll: 0.89,
     range: [0.85, 0.93],
-    announcement: 'East Gallery. Work 9 of 10: Nwantinti by Njideka Akunyili Crosby.',
+    announcement: 'East Gallery. Work 9 of 10: The Last Supper triptych print study by Bruce Onobrakpeya.',
   },
   {
     id: 'painting-10',
-    shortLabel: 'Nok',
-    label: 'Nok Sculpture Room',
+    shortLabel: 'Sculptures',
+    label: 'Heritage Sculptures',
     hash: '#painting-10',
     targetScroll: 0.972,
     range: [0.93, 1.01],
-    announcement: 'Nok Culture Terracotta Sculpture Room. Work 10 of 10: Ancient elongated terracotta heads with pierced eyes, over 2,000 years old.',
+    announcement: 'Nigerian Traditional Sculptures Sanctuary. Room 10 of 10: Nok, Ife, Benin, Igbo-Ukwu, Ijo, and Yoruba heritage vitrines.',
   },
 ];
 
@@ -249,7 +249,7 @@ export function createCameraCurves() {
 
   const lookAtPoints = [
     new THREE.Vector3(1.8, 3.1, 11.4),     // 0: Cantilever, warm soffit & reflecting pool
-    new THREE.Vector3(-2.8, 2.3, 10.0),    // 1: Planters & glass entrance
+    new THREE.Vector3(-4.1, 2.15, 10.0),   // 1: Unobstructed glass entrance portal with planters to right
     new THREE.Vector3(-4.4, 1.9, 2.0),     // 2: Straight into lobby
     new THREE.Vector3(-0.6, 2.2, -6.5),    // 3: Grand bronze gallery threshold
     new THREE.Vector3(0.0, 2.45, -34.0),   // 4: Sightline down hall to Tutu centerpiece

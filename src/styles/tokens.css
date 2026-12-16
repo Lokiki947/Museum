@@ -79,6 +79,9 @@
   --surface-overlay-solid: var(--neutral-1000);
   --surface-glass-edge: rgba(255, 255, 255, 0.72);
   --scrim-backdrop: rgba(19, 21, 32, 0.48);
+  --artwork-intro-scrim: linear-gradient(90deg, rgba(11, 12, 20, 0.84) 0%, rgba(11, 12, 20, 0.66) 48%, rgba(11, 12, 20, 0.16) 100%);
+  --artwork-intro-chip-bg: rgba(255, 255, 255, 0.10);
+  --artwork-intro-chip-active: rgba(196, 147, 67, 0.28);
   --intro-scrim-top: linear-gradient(180deg, rgba(11, 12, 20, 0.68) 0%, rgba(11, 12, 20, 0.24) 62%, rgba(11, 12, 20, 0) 100%);
   --hero-photo-scrim: linear-gradient(180deg, rgba(11, 12, 20, 0.14) 0%, rgba(11, 12, 20, 0.62) 100%);
 
@@ -117,6 +120,29 @@
   --frame-bronze: #6B4226;
   --frame-mat: #F7F5F0;
   --stage-wall-bg: #F3F1EC;
+  --loader-ink: #000000;
+
+  /* --- Museum Placard, Expanded Split Details & Precision Ruler Scrubber --- */
+  --museum-emerald: #103D32;
+  --museum-emerald-hover: #0B2E25;
+  --museum-emerald-label: #1B6452;
+  --placard-bg: #F6F4EE;
+  --placard-footer-bg: #ECE9E0;
+  --placard-border: rgba(19, 21, 32, 0.10);
+  --details-stage-bg: #F5F3EE;
+  --details-panel-bg: #FFFFFF;
+  --details-divider: #E7E4DC;
+  --details-shadow-plate: 0 24px 64px rgba(15, 18, 28, 0.20), 0 6px 20px rgba(15, 18, 28, 0.10);
+  --ruler-bg: #F1F2F4;
+  --ruler-surface-chip: #FFFFFF;
+  --ruler-border: rgba(19, 21, 32, 0.10);
+  --ruler-tick: #C4C7CE;
+  --ruler-tick-major: #8C92A0;
+  --ruler-tick-active: #14161D;
+  --ruler-range-bg: rgba(98, 134, 198, 0.24);
+  --ruler-range-cap: #5B83C6;
+  --ruler-needle: #0B0C10;
+  --ruler-shadow: 0 14px 36px rgba(11, 12, 20, 0.18), 0 2px 8px rgba(11, 12, 20, 0.08);
 
   /* --- Blur & Elevation --- */
   --blur-sm: 16px;

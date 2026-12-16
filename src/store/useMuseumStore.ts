@@ -32,6 +32,8 @@ export const walkthroughRuntime = {
 interface MuseumState {
   activeWaypoint: WaypointId;
   activePainting: ArtworkId | null;
+  activeSculptureId: string;
+  detailsOpen: boolean;
   activeModal: OverlayModal;
   mobileMenuOpen: boolean;
   viewMode: ViewMode;
@@ -43,10 +45,12 @@ interface MuseumState {
   announcement: string;
   reducedMotionFlash: boolean;
   navScrolled: boolean;
-  scrollToHandler: ((targetScroll: number, hash?: string) => void) | null;
+  scrollToHandler: ((targetScroll: number, hash?: string, immediate?: boolean) => void) | null;
 
   setActiveWaypoint: (wp: WaypointId, announcement?: string) => void;
   setActivePainting: (id: ArtworkId | null) => void;
+  setActiveSculptureId: (id: string) => void;
+  setDetailsOpen: (open: boolean) => void;
   setActiveModal: (modal: OverlayModal) => void;
   setMobileMenuOpen: (open: boolean) => void;
   setViewMode: (mode: ViewMode) => void;
@@ -59,13 +63,17 @@ interface MuseumState {
   }) => void;
   setReducedMotionFlash: (active: boolean) => void;
   setNavScrolled: (scrolled: boolean) => void;
-  registerScrollToHandler: (fn: ((targetScroll: number, hash?: string) => void) | null) => void;
-  jumpToScroll: (targetScroll: number, hash?: string) => void;
+  registerScrollToHandler: (
+    fn: ((targetScroll: number, hash?: string, immediate?: boolean) => void) | null,
+  ) => void;
+  jumpToScroll: (targetScroll: number, hash?: string, immediate?: boolean) => void;
 }
 
 export const useMuseumStore = create<MuseumState>((set, get) => ({
   activeWaypoint: 'home',
   activePainting: null,
+  activeSculptureId: 'nok-seated',
+  detailsOpen: false,
   activeModal: null,
   mobileMenuOpen: false,
   viewMode: '3d',
@@ -74,7 +82,7 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
   webglSupported: true,
   isSoftwareGl: false,
   reducedMotion: false,
-  announcement: 'Exterior Plaza, Alder Lagos — Museum of Nigerian Contemporary Art at dusk.',
+  announcement: 'Exterior Plaza, Alder Lagos — Museum of Nigerian Art at dusk.',
   reducedMotionFlash: false,
   navScrolled: false,
   scrollToHandler: null,
@@ -87,10 +95,15 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
 
   setActivePainting: (id) => set({ activePainting: id }),
 
+  setActiveSculptureId: (id) => set({ activeSculptureId: id }),
+
+  setDetailsOpen: (open) => set({ detailsOpen: open }),
+
   setActiveModal: (modal) =>
     set({
       activeModal: modal,
       mobileMenuOpen: false,
+      detailsOpen: modal !== null ? false : get().detailsOpen,
     }),
 
   setMobileMenuOpen: (open) => set({ mobileMenuOpen: open }),
@@ -99,6 +112,7 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
     set({
       viewMode: mode,
       mobileMenuOpen: false,
+      detailsOpen: false,
       sceneReady: mode === '2d' ? true : get().sceneReady,
     }),
 
@@ -125,10 +139,10 @@ export const useMuseumStore = create<MuseumState>((set, get) => ({
 
   registerScrollToHandler: (fn) => set({ scrollToHandler: fn }),
 
-  jumpToScroll: (targetScroll, hash) => {
+  jumpToScroll: (targetScroll, hash, immediate = false) => {
     const handler = get().scrollToHandler;
     if (handler) {
-      handler(targetScroll, hash);
+      handler(targetScroll, hash, immediate);
     }
   },
 }));

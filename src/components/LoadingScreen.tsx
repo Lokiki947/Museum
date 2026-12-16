@@ -1,3 +1,7 @@
+/*
+ * Loader element adapted from Uiverse.io by bernethe - https://uiverse.io/bernethe/fat-impala-67
+ * MIT License, Copyright (c) bernethe (Harold Bernethe Soto González)
+ */
 import { useEffect, useState } from 'react';
 import { MUSEUM_INFO } from '../data/museum';
 import { useMuseumStore } from '../store/useMuseumStore';
@@ -38,12 +42,7 @@ export function LoadingScreen() {
       aria-label="Loading Alder Lagos 3D exhibition"
     >
       <div className="loading-curtain__brand">{MUSEUM_INFO.name}</div>
-      <div className="loading-curtain__bar" aria-hidden="true">
-        <div
-          className="loading-curtain__fill"
-          style={{ transform: `scaleX(${Math.max(0.08, loadProgress / 100)})` }}
-        />
-      </div>
+      <div className="loading-curtain__loader" aria-hidden="true" />
       <div className="loading-curtain__meta">
         <span className="type-label tabular-nums">Preparing gallery hall · {Math.round(loadProgress)}%</span>
         <button

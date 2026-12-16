@@ -24,14 +24,15 @@ export function useScrollWalkthrough(spacerRef: React.RefObject<HTMLDivElement |
   const viewMode = useMuseumStore((s) => s.viewMode);
   const activeModal = useMuseumStore((s) => s.activeModal);
   const mobileMenuOpen = useMuseumStore((s) => s.mobileMenuOpen);
+  const detailsOpen = useMuseumStore((s) => s.detailsOpen);
   const reducedMotion = useMuseumStore((s) => s.reducedMotion);
 
   const lenisRef = useRef<Lenis | null>(null);
   const isProgrammaticHashRef = useRef(false);
 
-  // Pause scroll while any modal or mobile drawer is open
+  // Pause scroll while any modal, Details lightbox, or mobile drawer is open
   useEffect(() => {
-    const locked = activeModal !== null || mobileMenuOpen;
+    const locked = activeModal !== null || mobileMenuOpen || detailsOpen;
     if (locked) {
       lenisRef.current?.stop();
       document.body.style.overflow = 'hidden';
@@ -42,7 +43,7 @@ export function useScrollWalkthrough(spacerRef: React.RefObject<HTMLDivElement |
     return () => {
       document.body.style.overflow = '';
     };
-  }, [activeModal, mobileMenuOpen]);
+  }, [activeModal, mobileMenuOpen, detailsOpen]);
 
   useEffect(() => {
     if (viewMode !== '3d') return;
@@ -106,9 +107,10 @@ export function useScrollWalkthrough(spacerRef: React.RefObject<HTMLDivElement |
       },
     });
 
-    const scrollToTarget = (targetScroll: number, hash?: string) => {
+    const scrollToTarget = (targetScroll: number, hash?: string, immediate = false) => {
+      const clamped = Math.max(0, Math.min(1, targetScroll));
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const targetY = Math.round(Math.max(0, Math.min(1, targetScroll)) * maxScroll);
+      const targetY = Math.round(clamped * maxScroll);
       const store = useMuseumStore.getState();
 
       if (hash && window.location.hash !== hash) {
@@ -119,11 +121,21 @@ export function useScrollWalkthrough(spacerRef: React.RefObject<HTMLDivElement |
         }, 60);
       }
 
+      if (immediate) {
+        if (lenis) {
+          lenis.scrollTo(targetY, { immediate: true, force: true });
+        } else {
+          window.scrollTo({ top: targetY, behavior: 'auto' });
+        }
+        updateStateFromProgress(clamped);
+        return;
+      }
+
       if (store.reducedMotion || !lenis) {
         store.setReducedMotionFlash(true);
         window.setTimeout(() => {
           window.scrollTo({ top: targetY, behavior: 'auto' });
-          updateStateFromProgress(targetScroll);
+          updateStateFromProgress(clamped);
           window.setTimeout(() => {
             useMuseumStore.getState().setReducedMotionFlash(false);
           }, 120);

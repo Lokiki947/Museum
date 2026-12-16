@@ -1315,11 +1315,50 @@ export function usePaintingTextures(
           }
           tex.colorSpace = THREE.SRGBColorSpace;
           tex.anisotropy = maxAnisotropy;
+          tex.generateMipmaps = true;
+          tex.minFilter = THREE.LinearMipmapLinearFilter;
+          tex.magFilter = THREE.LinearFilter;
           tex.needsUpdate = true;
+
+          // Build a luminance-derived canvas/wood-relief bump map from the loaded plate
+          let bumpTex: THREE.CanvasTexture | null = null;
+          try {
+            const img = tex.image as HTMLImageElement | undefined;
+            if (img && img.width > 0 && img.height > 0) {
+              const bw = 384;
+              const bh = Math.max(128, Math.round((bw * img.height) / img.width));
+              const bCanvas = document.createElement('canvas');
+              bCanvas.width = bw;
+              bCanvas.height = bh;
+              const bCtx = bCanvas.getContext('2d');
+              if (bCtx) {
+                bCtx.drawImage(img, 0, 0, bw, bh);
+                const imgData = bCtx.getImageData(0, 0, bw, bh);
+                const d = imgData.data;
+                for (let i = 0; i < d.length; i += 4) {
+                  const lum = Math.round(d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114);
+                  d[i] = lum;
+                  d[i + 1] = lum;
+                  d[i + 2] = lum;
+                }
+                bCtx.putImageData(imgData, 0, 0);
+                bumpTex = new THREE.CanvasTexture(bCanvas);
+                bumpTex.colorSpace = THREE.NoColorSpace;
+                bumpTex.anisotropy = Math.min(4, maxAnisotropy);
+                bumpTex.needsUpdate = true;
+              }
+            }
+          } catch {
+            bumpTex = null;
+          }
+
           activeBundle = {
             map: tex,
-            bumpMap: null,
-            dispose: () => tex.dispose(),
+            bumpMap: bumpTex,
+            dispose: () => {
+              tex.dispose();
+              bumpTex?.dispose();
+            },
           };
           setBundle(activeBundle);
         },

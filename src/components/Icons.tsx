@@ -14,9 +14,12 @@ import {
   Layers,
   LayoutGrid,
   MapPin,
+  Maximize2,
   Menu,
   Minus,
   Plus,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react';
 
@@ -37,9 +40,12 @@ export type IconName =
   | 'view2d'
   | 'keyboard'
   | 'mapPin'
+  | 'maximize'
   | 'plus'
   | 'minus'
-  | 'check';
+  | 'check'
+  | 'volume'
+  | 'volumeOff';
 
 const ICON_REGISTRY = {
   menu: Menu,
@@ -58,9 +64,12 @@ const ICON_REGISTRY = {
   view2d: Layers,
   keyboard: Keyboard,
   mapPin: MapPin,
+  maximize: Maximize2,
   plus: Plus,
   minus: Minus,
   check: Check,
+  volume: Volume2,
+  volumeOff: VolumeX,
 } as const;
 
 interface IconProps {
